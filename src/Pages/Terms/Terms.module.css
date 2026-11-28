@@ -1,0 +1,106 @@
+.table {
+  min-width: 800px;
+}
+.table td {
+  padding: 18px 16px;
+}
+.name {
+  width: 45%;
+}
+
+.radio {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--yellow);
+  cursor: pointer;
+}
+
+.limit {
+  display: flex;
+  max-width: 340px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.limitInput {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: none;
+  outline: none;
+}
+.limit:focus-within {
+  border-color: var(--yellow);
+}
+.saveBtn {
+  min-width: 100px;
+  border: none;
+  border-left: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+.saveBtn:not(:disabled):hover {
+  background: #fffbeb;
+}
+.saveBtn:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+/* მობილური: ყოველი რიგი ბარათად */
+@media (max-width: 768px) {
+  .table {
+    min-width: 0;
+  }
+  .table thead {
+    display: none;
+  }
+  .table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "name name"
+      "status priority"
+      "limit limit";
+    gap: 12px;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .table td {
+    padding: 0;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .table td[data-label]::before {
+    content: attr(data-label);
+    color: #4b5563;
+    font-size: 0.9rem;
+  }
+  .name {
+    grid-area: name;
+    width: auto;
+    font-weight: 600;
+  }
+  .status {
+    grid-area: status;
+  }
+  .priority {
+    grid-area: priority;
+    justify-content: flex-end;
+  }
+  .limitCell {
+    grid-area: limit;
+  }
+  .limit {
+    width: 100%;
+    max-width: none;
+  }
+}

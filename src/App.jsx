@@ -4,6 +4,7 @@ import Placeholder from "./Pages/Placeholder";
 import Drivers from "./Pages/Drivers/Drivers";
 import Transactions from "./Pages/Transactions/Transactions";
 import Balance from "./Pages/Balance/Balance";
+import Terms from "./Pages/Terms/Terms";
 const App = () => (
   <Routes>
     <Route element={<Layout />}>
@@ -13,10 +14,10 @@ const App = () => (
       <Route path="rent" element={<Placeholder title="გაქირავება" />} />
       <Route path="bonuses" element={<Placeholder title="გაცემული ბონუსები" />} />
       <Route path="loyalty" element={<Placeholder title="ლოიალობა" />} />
-      <Route path="terms" element={<Placeholder title="სამუშაო პირობები" />} />
       <Route path="*" element={<Placeholder title="გვერდი ვერ მოიძებნა" />} />
       <Route path="transactions" element={<Transactions />} />
       <Route path="balance" element={<Balance />} />
+      <Route path="terms" element={<Terms />} />
     </Route>
   </Routes>
 );
