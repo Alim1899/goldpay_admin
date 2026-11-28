@@ -138,10 +138,19 @@ const List = ({
           value={draft.search}
           onChange={(e) => setDraft({ ...draft, search: e.target.value })}
         />
-        {filters.map((f) => (
+                {searchPlaceholder && (
+          <input
+            className={`${classes.input} ${classes.search}`}
+            placeholder={searchPlaceholder}
+            value={draft.search}
+            onChange={(e) => setDraft({ ...draft, search: e.target.value })}
+          />
+        )}
+        {filters.map((f, i) => (
           <select
             key={f.name}
-            className={classes.select}
+            // ძებნის ველი თუ არ არის, პირველი select დგება მის ადგილას (მობილურზე ღილაკის გვერდით)
+            className={`${classes.select} ${!searchPlaceholder && i === 0 ? classes.search : ""}`}
             value={draft[f.name]}
             onChange={(e) => setDraft({ ...draft, [f.name]: e.target.value })}
           >

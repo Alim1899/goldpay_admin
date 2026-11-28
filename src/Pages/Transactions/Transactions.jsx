@@ -1,14 +1,9 @@
 import { MdOutlineCloudDownload } from "react-icons/md";
-import { FaLariSign } from "react-icons/fa6";
 import List from "../../Components/List/List";
 import { getTransactions } from "../../mock/api/transactions";
 import classes from "./Transactions.module.css";
+import Money from "../../Components/Money/Money";
 
-const Money = ({ value }) => (
-  <span className={classes.money}>
-    {value.toFixed(2)} <FaLariSign />
-  </span>
-);
 
 const TwoLine = ({ top, bottom }) => (
   <div className={classes.twoLine}>

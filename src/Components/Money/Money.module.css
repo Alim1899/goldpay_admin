@@ -1,0 +1,7 @@
+.money {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
