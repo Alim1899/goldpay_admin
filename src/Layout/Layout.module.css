@@ -154,3 +154,46 @@
   font-size: 1.15rem;
   color: var(--green);
 }
+
+/* MOBILE */
+.overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    width: 260px;
+    transform: translateX(-100%);
+    transition: transform 0.25s;
+  }
+  .open {
+    transform: translateX(0);
+  }
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .topbar {
+    height: 60px;
+    padding: 0 16px;
+  }
+  .topLeft,
+  .topRight {
+    gap: 14px;
+  }
+  .iconBtn {
+    font-size: 1.35rem;
+  }
+  .balance {
+    font-size: 1rem;
+  }
+}

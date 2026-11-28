@@ -37,17 +37,23 @@ const sourceOptions = [
   { value: "referral", label: "referral" },
 ];
 
+// show: "desktop" | "mobile" | undefined (ორივეზე)
 const columns = [
+  { key: "id", label: "ID", show: "mobile" },
+  { key: "firstName", label: "სახელი", show: "mobile" },
   { key: "lastName", label: "გვარი" },
-  { key: "phone", label: "ტელეფონი" },
-  { key: "vip", label: "VIP", sortable: true, hint: "VIP ქულები" },
-  { key: "createdAt", label: "შექ. თარიღი" },
-  { key: "carProfile", label: "მანქ./პროფ." },
-  { key: "type", label: "ტიპი" },
-  { key: "status", label: "სტატუსი" },
-  { key: "received", label: "მიღებული" },
-  { key: "source", label: "წყარო" },
+  { key: "phone", label: "ტელეფონი", show: "desktop" },
+  { key: "vip", label: "VIP", sortable: true, hint: "VIP ქულები", show: "desktop" },
+  { key: "createdAt", label: "შექ. თარიღი", show: "desktop" },
+  { key: "carProfile", label: "მანქ./პროფ.", show: "desktop" },
+  { key: "type", label: "ტიპი", show: "desktop", ellipsis: true },
+  { key: "status", label: "სტატუსი", show: "desktop" },
+  { key: "received", label: "მიღებული", show: "desktop" },
+  { key: "source", label: "წყარო", show: "desktop" },
 ];
+
+const visibility = (show) =>
+  show === "desktop" ? classes.desktopOnly : show === "mobile" ? classes.mobileOnly : "";
 
 const exportCsv = (rows) => {
   const header = columns.map((c) => c.label).join(",");
@@ -114,20 +120,21 @@ const Drivers = () => {
           <input type="date" className={classes.date} value={from} max={to} onChange={(e) => setFrom(e.target.value)} />
           <input type="date" className={classes.date} value={to} min={from} onChange={(e) => setTo(e.target.value)} />
           <button className={classes.primary} onClick={() => exportCsv(rows)} disabled={!rows.length}>
-            <MdOutlineFileDownload /> ჩამოტვირთვა
+            <MdOutlineFileDownload />
+            <span className={classes.btnText}>ჩამოტვირთვა</span>
           </button>
         </div>
       </div>
 
       <form className={classes.filters} onSubmit={handleSearch}>
         <input
-          className={classes.input}
+          className={`${classes.input} ${classes.search}`}
           placeholder="სახელი, მობილური"
           value={draft.search}
           onChange={(e) => setDraft({ ...draft, search: e.target.value })}
         />
         <select
-          className={classes.select}
+          className={`${classes.select} ${classes.status}`}
           value={draft.status}
           onChange={(e) => setDraft({ ...draft, status: e.target.value })}
         >
@@ -136,7 +143,7 @@ const Drivers = () => {
           ))}
         </select>
         <select
-          className={classes.select}
+          className={`${classes.select} ${classes.source}`}
           value={draft.source}
           onChange={(e) => setDraft({ ...draft, source: e.target.value })}
         >
@@ -144,10 +151,11 @@ const Drivers = () => {
             <option key={o.value} value={o.value}>{o.label}</option>
           ))}
         </select>
-        <button type="submit" className={classes.primary}>
-          <MdSearch /> ძებნა
+        <button type="submit" className={`${classes.primary} ${classes.searchBtn}`}>
+          <MdSearch />
+          <span className={classes.btnText}>ძებნა</span>
         </button>
-        <button type="button" className={classes.secondary} onClick={handleReset}>
+        <button type="button" className={`${classes.secondary} ${classes.reset}`} onClick={handleReset}>
           <MdOutlineCleaningServices /> გასუფთავება
         </button>
         <div className={classes.link}>
@@ -163,7 +171,7 @@ const Drivers = () => {
           <thead>
             <tr>
               {columns.map((c) => (
-                <th key={c.key}>
+                <th key={c.key} className={visibility(c.show)}>
                   <span className={classes.th}>
                     {c.label}
                     {c.hint && <MdInfoOutline title={c.hint} />}
@@ -175,7 +183,7 @@ const Drivers = () => {
                   </span>
                 </th>
               ))}
-              <th />
+              <th className={classes.desktopOnly} />
             </tr>
           </thead>
           <tbody>
@@ -190,16 +198,22 @@ const Drivers = () => {
             )}
             {rows.map((d) => (
               <tr key={d.id}>
-                <td>{d.lastName}</td>
-                <td>{d.phone}</td>
-                <td>{d.vip}</td>
-                <td>{d.createdAt}</td>
-                <td>{d.carProfile}</td>
-                <td className={classes.ellipsis} title={d.type}>{d.type}</td>
-                <td className={classes[d.status]}>{d.status}</td>
-                <td>{d.received}</td>
-                <td>{d.source}</td>
-                <td>
+                {columns.map((c) => (
+                  <td
+                    key={c.key}
+                    title={c.ellipsis ? d[c.key] : undefined}
+                    className={[
+                      visibility(c.show),
+                      c.ellipsis && classes.ellipsis,
+                      c.key === "status" && classes[d.status],
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  >
+                    {d[c.key]}
+                  </td>
+                ))}
+                <td className={classes.desktopOnly}>
                   <div className={classes.actions}>
                     <button title="დეტალები" className={classes.blue}><MdInfoOutline /></button>
                     <button title="რედაქტირება" className={classes.blue}><MdOutlineEditNote /></button>

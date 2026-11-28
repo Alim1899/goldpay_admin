@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { MdMenuOpen, MdStar, MdNotificationsNone } from "react-icons/md";
+import { MdMenuOpen, MdStar, MdNotificationsNone, MdOutlineSettings } from "react-icons/md";
 import { FaLariSign } from "react-icons/fa6";
-import classes from "./Layout.module.css";
 import { getAdminSummary } from "../mock/api/drivers";
+import classes from "./Layout.module.css";
 
 const Topbar = ({ onToggle }) => {
   const { data } = useQuery({ queryKey: ["adminSummary"], queryFn: getAdminSummary });
@@ -27,6 +27,9 @@ const Topbar = ({ onToggle }) => {
           {data ? data.balance.toFixed(2) : "–"}
           <FaLariSign />
         </span>
+        <button className={classes.iconBtn} aria-label="პარამეტრები">
+          <MdOutlineSettings />
+        </button>
       </div>
     </header>
   );

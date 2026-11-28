@@ -22,35 +22,43 @@ const links = [
   { to: "/terms", label: "სამუშაო პირობები", icon: MdOutlineTune },
 ];
 
-const Sidebar = ({ collapsed }) => (
-  <aside className={`${classes.sidebar} ${collapsed ? classes.collapsed : ""}`}>
-    <div className={classes.logo}>
-      <span className={classes.logoGold}>{collapsed ? "G" : "GOLD"}</span>
-      {!collapsed && <span className={classes.logoPay}>PAY</span>}
-    </div>
+const Sidebar = ({ collapsed, open, onClose }) => (
+  <>
+    {open && <div className={classes.overlay} onClick={onClose} />}
 
-    <nav className={classes.nav}>
-      {links.map(({ to, label, icon: Icon }) => (
-        <NavLink
-          key={to}
-          to={to}
-          title={label}
-          className={({ isActive }) =>
-            `${classes.link} ${isActive ? classes.active : ""}`
-          }
-        >
-          <Icon className={classes.linkIcon} />
-          {!collapsed && <span className={classes.linkText}>{label}</span>}
-        </NavLink>
-      ))}
-    </nav>
-
-    {!collapsed && (
-      <div className={classes.promo}>
-        <h3>Taxi service</h3>
+    <aside
+      className={`${classes.sidebar} ${collapsed ? classes.collapsed : ""} ${open ? classes.open : ""}`}
+    >
+      <div className={classes.logo}>
+        <span className={classes.logoGold}>{collapsed ? "G" : "GOLD"}</span>
+        {!collapsed && <span className={classes.logoPay}>PAY</span>}
       </div>
-    )}
-  </aside>
+
+      <nav className={classes.nav}>
+        {links.map(({ to, label, icon: Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            title={label}
+            onClick={onClose}
+            className={({ isActive }) =>
+              `${classes.link} ${isActive ? classes.active : ""}`
+            }
+          >
+            <Icon className={classes.linkIcon} />
+            {!collapsed && <span className={classes.linkText}>{label}</span>}
+          </NavLink>
+        ))}
+      </nav>
+
+      {!collapsed && (
+        <div className={classes.promo}>
+          <h3>Taxi service</h3>
+          <p>ავტომობილების ტაქსიზე გაქირავების პლატფორმა</p>
+        </div>
+      )}
+    </aside>
+  </>
 );
 
 export default Sidebar;

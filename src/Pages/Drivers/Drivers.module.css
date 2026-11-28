@@ -199,3 +199,100 @@
 .car {
   color: var(--green);
 }
+
+/* RESPONSIVE */
+.mobileOnly {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktopOnly {
+    display: none;
+  }
+  .mobileOnly {
+    display: table-cell;
+  }
+
+  /* მობილურზე მთელი გვერდი სქროლდება, ცხრილის სათაური ზემოთ ეკვრის */
+  .page {
+    flex: none;
+    min-height: auto;
+    padding: 20px 16px;
+  }
+  .tableWrap {
+    flex: none;
+    overflow: visible;
+  }
+  .table {
+    min-width: 0;
+  }
+  .table th,
+  .table td {
+    padding: 18px 12px;
+  }
+
+  .head {
+    margin-bottom: 20px;
+  }
+  .title {
+    width: 100%;
+    font-size: 1.5rem;
+  }
+  .headActions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+  }
+  .date {
+    min-width: 0;
+    width: 100%;
+    padding: 0 8px;
+    font-size: 0.9rem;
+  }
+
+  .btnText {
+    display: none;
+  }
+  .primary {
+    padding: 0 14px;
+    justify-content: center;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "search btn"
+      "link link"
+      "status status"
+      "source source";
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .search {
+    grid-area: search;
+  }
+  .searchBtn {
+    grid-area: btn;
+  }
+  .link {
+    grid-area: link;
+    max-width: none;
+    justify-content: space-between;
+  }
+  .status {
+    grid-area: status;
+  }
+  .source {
+    grid-area: source;
+  }
+  .input,
+  .select {
+    width: 100%;
+  }
+  .reset {
+    display: none;
+  }
+}

@@ -10,7 +10,10 @@ export const getDrivers = async ({ search, status, source, from, to }) => {
   return mockDrivers.filter((d) => {
     const date = d.createdAt.slice(0, 10);
     return (
-      (!q || d.lastName.toLowerCase().includes(q) || d.phone.includes(q)) &&
+      (!q ||
+        d.lastName.toLowerCase().includes(q) ||
+        d.phone.includes(q) ||
+        d.phone.includes(q)) &&
       (!status || d.status === status) &&
       (!source || d.source === source) &&
       (!from || date >= from) &&
